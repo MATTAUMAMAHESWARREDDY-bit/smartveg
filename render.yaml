@@ -1,0 +1,11 @@
+services:
+  - type: web
+    name: smartveg-iot
+    runtime: docker
+    plan: free
+    healthCheckPath: /api/health
+    envVars:
+      - key: PYTHON_BIN
+        value: python3
+      - key: ESP32_DEVICE_IP
+        value: 10.74.243.5

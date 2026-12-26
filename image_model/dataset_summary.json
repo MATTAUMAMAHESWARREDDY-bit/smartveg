@@ -1,0 +1,71 @@
+{
+  "raw_total_images": 71318,
+  "raw_folder_counts": {
+    "Fresh/FreshApple": 3431,
+    "Fresh/FreshBanana": 3473,
+    "Fresh/FreshBellpepper": 611,
+    "Fresh/FreshBittergroud": 327,
+    "Fresh/FreshCapciscum": 990,
+    "Fresh/FreshCarrot": 9899,
+    "Fresh/FreshCucumber": 1104,
+    "Fresh/FreshMango": 605,
+    "Fresh/FreshOkara": 635,
+    "Fresh/FreshOrange": 10831,
+    "Fresh/FreshPotato": 1151,
+    "Fresh/FreshStrawberry": 603,
+    "Fresh/FreshTomato": 13681,
+    "Rotten/RottenApple": 4437,
+    "Rotten/RottenBanana": 4038,
+    "Rotten/RottenBellpepper": 591,
+    "Rotten/RottenBittergroud": 357,
+    "Rotten/RottenCapsicum": 901,
+    "Rotten/RottenCarrot": 2419,
+    "Rotten/RottenCucumber": 1014,
+    "Rotten/RottenMango": 593,
+    "Rotten/RottenOkra": 338,
+    "Rotten/RottenOrange": 3292,
+    "Rotten/RottenPotato": 1387,
+    "Rotten/RottenStrawberry": 596,
+    "Rotten/RottenTomato": 4014
+  },
+  "corrupted_count": 0,
+  "exact_duplicates_removed": 12071,
+  "near_duplicates_removed": 7061,
+  "clean_unique_images": 52186,
+  "full_dedup_class_counts": {
+    "Fresh": 34822,
+    "Not Fresh": 17364
+  },
+  "full_dedup_produce_group_counts": {
+    "Fruit": 22695,
+    "Vegetable": 29491
+  },
+  "balanced_manifest_total": 10855,
+  "balanced_class_counts": {
+    "Not Fresh": 5312,
+    "Fresh": 5543
+  },
+  "balanced_produce_group_counts": {
+    "Vegetable": 6497,
+    "Fruit": 4358
+  },
+  "balanced_split_counts": {
+    "train": {
+      "Not Fresh": 3683,
+      "Fresh": 3861
+    },
+    "val": {
+      "Not Fresh": 815,
+      "Fresh": 840
+    },
+    "test": {
+      "Not Fresh": 814,
+      "Fresh": 842
+    }
+  },
+  "label_mapping": {
+    "Fresh*": "Fresh",
+    "Rotten*": "Not Fresh"
+  },
+  "note_dataset_1": "user2036/fruit-freshness-dataset returned HTTP 403 Forbidden (no Kaggle auth). ulnnproject/food-freshness-dataset contains both Fruits (Apple, Banana, Mango, Orange, Strawberry) and Vegetables (Bell Pepper, Bitter Gourd, Capsicum, Carrot, Cucumber, Okra, Potato, Tomato)."
+}

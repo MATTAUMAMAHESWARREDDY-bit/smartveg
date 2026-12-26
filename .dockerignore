@@ -1,0 +1,8 @@
+node_modules
+.git
+image_model/raw_dataset
+image_model/webp_converted
+image_model/clean_manifest.csv
+image_model/dedup_all.csv
+image_model/.keras
+*.log

@@ -1,0 +1,16 @@
+node_modules/
+dist/
+.firebase/
+.env
+.env.*
+!.env.example
+*.log
+__pycache__/
+*.pyc
+.DS_Store
+Thumbs.db
+image_model/raw_dataset/
+image_model/webp_converted/
+image_model/.keras/
+image_model/dedup_all.csv
+esp32/smartveg_esp32/secrets.h

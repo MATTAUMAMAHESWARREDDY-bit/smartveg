@@ -1,0 +1,14 @@
+{
+  "img_size": 224,
+  "color_mode": "RGB",
+  "resize_method": "bilinear",
+  "normalization": "mobilenet_v2.preprocess_input",
+  "range": [
+    -1.0,
+    1.0
+  ],
+  "class_labels": [
+    "Fresh",
+    "Not Fresh"
+  ]
+}

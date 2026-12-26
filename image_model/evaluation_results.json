@@ -1,0 +1,93 @@
+{
+  "model_path": "C:\\Users\\PRAVEEN\\OneDrive\\Desktop\\smartveg1\\image_model\\SmartVeg_Image_Freshness_Model.keras",
+  "epochs_completed": 6,
+  "history": {
+    "accuracy": [
+      0.8239660859107971,
+      0.8909066915512085,
+      0.9129109382629395,
+      0.9188759326934814,
+      0.9276245832443237,
+      0.9276245832443237
+    ],
+    "loss": [
+      0.39762192964553833,
+      0.26584720611572266,
+      0.2247428596019745,
+      0.20218360424041748,
+      0.1843462586402893,
+      0.17810043692588806
+    ],
+    "val_accuracy": [
+      0.9184290170669556,
+      0.9250755310058594,
+      0.939577043056488,
+      0.9444108605384827,
+      0.9456193447113037,
+      0.9432024359703064
+    ],
+    "val_loss": [
+      0.23374420404434204,
+      0.20173990726470947,
+      0.17471669614315033,
+      0.16212955117225647,
+      0.14819784462451935,
+      0.139535591006279
+    ]
+  },
+  "final_training_accuracy": 0.9276,
+  "best_validation_accuracy": 0.9456,
+  "evaluated_validation_accuracy": 0.9456,
+  "evaluated_validation_loss": 0.1482,
+  "testing_accuracy": 0.9426,
+  "testing_loss": 0.1645,
+  "precision_fresh": 0.9441,
+  "recall_fresh": 0.943,
+  "f1_fresh": 0.9436,
+  "precision_macro": 0.9426,
+  "recall_macro": 0.9426,
+  "f1_macro": 0.9426,
+  "overfitting_gap_train_minus_test": -0.015,
+  "confusion_matrix_labels": [
+    "Fresh",
+    "Not Fresh"
+  ],
+  "confusion_matrix": [
+    [
+      794,
+      48
+    ],
+    [
+      47,
+      767
+    ]
+  ],
+  "classification_report": {
+    "Fresh": {
+      "precision": 0.9441141498216409,
+      "recall": 0.9429928741092637,
+      "f1-score": 0.9435531788472965,
+      "support": 842.0
+    },
+    "Not Fresh": {
+      "precision": 0.9411042944785276,
+      "recall": 0.9422604422604423,
+      "f1-score": 0.941682013505218,
+      "support": 814.0
+    },
+    "accuracy": 0.9426328502415459,
+    "macro avg": {
+      "precision": 0.9426092221500842,
+      "recall": 0.942626658184853,
+      "f1-score": 0.9426175961762573,
+      "support": 1656.0
+    },
+    "weighted avg": {
+      "precision": 0.9426346677870429,
+      "recall": 0.9426328502415459,
+      "f1-score": 0.9426334152069269,
+      "support": 1656.0
+    }
+  },
+  "classification_report_text": "              precision    recall  f1-score   support\n\n       Fresh     0.9441    0.9430    0.9436       842\n   Not Fresh     0.9411    0.9423    0.9417       814\n\n    accuracy                         0.9426      1656\n   macro avg     0.9426    0.9426    0.9426      1656\nweighted avg     0.9426    0.9426    0.9426      1656\n"
+}
