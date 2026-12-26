@@ -395,14 +395,25 @@ python image_model/test_image_api.py
 2. Install the required board package and library:
    - **Boards Manager:** `esp32` by Espressif Systems
    - **Library Manager:** `DHT sensor library` by Adafruit (and its dependency `Adafruit Unified Sensor`)
-3. Set your Wi-Fi credentials in the sketch before uploading (do not commit personal passwords):
-   ```cpp
-   const char* ssid = "<YOUR_WIFI_SSID>";
-   const char* password = "<YOUR_WIFI_PASSWORD>";
+3. Set your Wi-Fi credentials by copying the example header (do not commit `secrets.h`):
+   ```bash
+   cp esp32/smartveg_esp32/secrets.h.example esp32/smartveg_esp32/secrets.h
    ```
-4. Verify wiring:
-   - MQ-135 `AOUT` → ESP32 **`GPIO 34`** (`VCC` → `5V`, `GND` → `GND`)
-   - DHT22 `DATA` → ESP32 **`GPIO 4`** (`VCC` → `3.3V`/`5V`, `GND` → `GND`)
+   Then edit `esp32/smartveg_esp32/secrets.h`:
+   ```cpp
+   #define WIFI_SSID "<YOUR_WIFI_SSID>"
+   #define WIFI_PASSWORD "<YOUR_WIFI_PASSWORD>"
+   ```
+4. Verify wiring using the pinout table below:
+
+   | Sensor | Sensor Pin | ESP32 Pin | Notes |
+   |---|---|---|---|
+   | **MQ-135** | `AOUT` (AO) | `GPIO 34` | Analog output only (do not use `DO`) |
+   | **MQ-135** | `VCC` | `5V` (`VIN`) | Recommended for stable heater operation |
+   | **MQ-135** | `GND` | `GND` | Common ground with ESP32 |
+   | **DHT22** | `DATA` | `GPIO 4` | Digital temperature & humidity |
+   | **DHT22** | `VCC` | `3.3V` / `5V` | Check module voltage label |
+   | **DHT22** | `GND` | `GND` | Common ground with ESP32 |
 5. Select your ESP32 board and COM port, then click **Upload**.
 6. Open **Serial Monitor** at **`115200` baud** and ensure the SmartVeg backend is running on the same Wi-Fi network.
 
