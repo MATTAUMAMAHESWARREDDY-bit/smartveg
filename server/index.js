@@ -594,20 +594,28 @@ function buildStateSnapshot() {
   };
 }
 
-function broadcastDeviceStatus() {
-  const statusPayload = getOverallDeviceStatus();
-  lastBroadcastConnected = statusPayload.connected;
-  const frame = `event: device-status\ndata: ${JSON.stringify(statusPayload)}\n\n`;
+function broadcastSseFrame(frame) {
   for (const client of sseClients) {
-    client.write(frame);
+    try {
+      if (client.writableEnded || client.destroyed) {
+        sseClients.delete(client);
+        continue;
+      }
+      client.write(frame);
+    } catch {
+      sseClients.delete(client);
+    }
   }
 }
 
+function broadcastDeviceStatus() {
+  const statusPayload = getOverallDeviceStatus();
+  lastBroadcastConnected = statusPayload.connected;
+  broadcastSseFrame(`event: device-status\ndata: ${JSON.stringify(statusPayload)}\n\n`);
+}
+
 function broadcastSseState() {
-  const frame = `event: state\ndata: ${JSON.stringify(buildStateSnapshot())}\n\n`;
-  for (const client of sseClients) {
-    client.write(frame);
-  }
+  broadcastSseFrame(`event: state\ndata: ${JSON.stringify(buildStateSnapshot())}\n\n`);
 }
 
 function scheduleDisconnectWatchdog() {
@@ -794,6 +802,11 @@ async function handleClosedContainerIngest(reading, sourceIp, res) {
     mlError = err.message;
   }
 
+  const gasWarning =
+    reading.gas === 0
+      ? 'MQ-135 returned 0 raw ADC. Verify AOUT wiring on GPIO 34 and 5V sensor power.'
+      : null;
+
   const record = {
     id: `${Date.now()}-${Math.random().toString(36).slice(2, 8)}`,
     storageMode: 'closed_container',
@@ -807,6 +820,7 @@ async function handleClosedContainerIngest(reading, sourceIp, res) {
     prediction: mlResult ? mlResult.prediction : null,
     probabilities: mlResult ? mlResult.probabilities : null,
     model: 'SmartVeg_Closed_Container_Model.pkl',
+    ...(gasWarning ? { gasWarning } : {}),
     ...(mlError ? { predictionError: mlError } : {}),
   };
 
@@ -829,10 +843,7 @@ async function handleClosedContainerIngest(reading, sourceIp, res) {
 
   scheduleDisconnectWatchdog();
 
-  const frame = `data: ${JSON.stringify(record)}\n\n`;
-  for (const client of sseClients) {
-    client.write(frame);
-  }
+  broadcastSseFrame(`data: ${JSON.stringify(record)}\n\n`);
   broadcastDeviceStatus();
 
   sendJson(res, mlResult ? 200 : 503, {
@@ -856,6 +867,11 @@ function handleRefrigeratorIngest(reading, sourceIp, res) {
     temperature: reading.temperature,
   });
 
+  const gasWarning =
+    reading.gas === 0
+      ? 'MQ-135 returned 0 raw ADC. Verify AOUT wiring on GPIO 34 and 5V sensor power.'
+      : null;
+
   const record = {
     id: `${Date.now()}-${Math.random().toString(36).slice(2, 8)}`,
     storageMode: 'refrigerator',
@@ -869,6 +885,7 @@ function handleRefrigeratorIngest(reading, sourceIp, res) {
     prediction: evaluation.freshnessLevel,
     freshnessLevel: evaluation.freshnessLevel,
     evaluation,
+    ...(gasWarning ? { gasWarning } : {}),
   };
 
   refrigeratorHistory.push(record);
@@ -890,10 +907,7 @@ function handleRefrigeratorIngest(reading, sourceIp, res) {
 
   scheduleDisconnectWatchdog();
 
-  const frame = `data: ${JSON.stringify(record)}\n\n`;
-  for (const client of sseClients) {
-    client.write(frame);
-  }
+  broadcastSseFrame(`data: ${JSON.stringify(record)}\n\n`);
   broadcastDeviceStatus();
 
   sendJson(res, 200, {
